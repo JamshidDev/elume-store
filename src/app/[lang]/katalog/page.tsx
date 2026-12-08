@@ -8,7 +8,7 @@ import type { Lang } from '@/lib/types'
 export function generateMetadata({ params }: { params: { lang: Lang } }): Metadata {
   const d = t(params.lang)
   const title = params.lang === 'uz' ? 'Katalog — erkaklar aksessuarlari va sovg‘alar' : 'Каталог — мужские аксессуары и подарки'
-  return { title, description: d.heroText, alternates: alternates(params.lang, 'katalog') }
+  return { title, description: d.catalogDesc, alternates: alternates(params.lang, 'katalog') }
 }
 
 export default function Catalog({ params: { lang } }: { params: { lang: Lang } }) {

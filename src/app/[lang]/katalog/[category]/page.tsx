@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { CategoryPage } from '@/components/CategoryPage'
 import { getCategories, getCategory, getProductsByCategory } from '@/lib/catalog'
 import { alternates } from '@/lib/seo'
+import { categoryKeywords } from '@/lib/keywords'
 import { LANGS, type Lang } from '@/lib/types'
 
 type Params = { lang: Lang; category: string }
@@ -14,11 +15,11 @@ export const generateStaticParams = () =>
 function defaults(lang: Lang, name: string, count: number) {
   return lang === 'uz'
     ? {
-        title: `${name} — narxlari, sotib olish Toshkentda`,
+        title: `${name} — narxlari, sotib olish`,
         description: `${name}: ${count} ta model Elume do‘konida. Narxlar, rasmlar, sharhlar. Uzum Market orqali tez yetkazib berish.`,
       }
     : {
-        title: `${name} — цены, купить в Ташкенте`,
+        title: `${name} — цены, купить`,
         description: `${name}: ${count} моделей в магазине Elume. Цены, фото, отзывы. Быстрая доставка через Uzum Market.`,
       }
 }
@@ -30,6 +31,7 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   return {
     title: c.seo?.title?.[params.lang] || def.title,
     description: c.seo?.description?.[params.lang] || def.description,
+    keywords: categoryKeywords(c.slug, params.lang, 15),
     alternates: alternates(params.lang, `katalog/${c.slug}`),
   }
 }
@@ -46,6 +48,7 @@ export default function CategoryRoute({ params }: { params: Params }) {
       content={c.seo?.content?.[lang]}
       products={getProductsByCategory(c.slug)}
       activeSlug={c.slug}
+      queries={categoryKeywords(c.slug, lang, 12)}
     />
   )
 }

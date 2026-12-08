@@ -6,9 +6,9 @@ import { getCategories, toCard } from '@/lib/catalog'
 import { SITE_URL, t } from '@/lib/i18n'
 import type { Lang, Product } from '@/lib/types'
 
-type Props = { lang: Lang; title: string; intro?: string; content?: string; products: Product[]; activeSlug?: string }
+type Props = { lang: Lang; title: string; intro?: string; content?: string; products: Product[]; activeSlug?: string; queries?: string[] }
 
-export function CategoryPage({ lang, title, intro, content, products, activeSlug }: Props) {
+export function CategoryPage({ lang, title, intro, content, products, activeSlug, queries = [] }: Props) {
   const d = t(lang)
   const crumbs = [
     { name: d.breadcrumbHome, url: `/${lang}` },
@@ -59,8 +59,30 @@ export function CategoryPage({ lang, title, intro, content, products, activeSlug
         activeSlug={activeSlug}
       />
 
-      {content && (
-        <section className="mt-12 whitespace-pre-line rounded-2xl bg-surface p-5 text-sm leading-6 text-ink-2 md:p-8">{content}</section>
+      {(content || queries.length > 0) && (
+        <section className="mt-12 rounded-2xl bg-surface p-5 text-sm leading-6 text-ink-2 md:p-8">
+          {content ? (
+            <div className="whitespace-pre-line">{content}</div>
+          ) : (
+            <p>
+              {lang === 'uz'
+                ? `Elume do‘konida ${title.toLowerCase()}: ${queries.slice(0, 5).join(', ')}. Barcha mahsulotlar Uzum Market orqali xavfsiz sotib olinadi va yetkazib beriladi.`
+                : `${title} в магазине Elume: ${queries.slice(0, 5).join(', ')}. Все товары безопасно покупаются и доставляются через Uzum Market.`}
+            </p>
+          )}
+          {queries.length > 0 && (
+            <>
+              <h2 className="mt-5 text-[15px] font-semibold text-ink">{d.popularQueries}</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {queries.map((q) => (
+                  <Link key={q} href={`/${lang}/qidiruv?q=${encodeURIComponent(q)}`} className="tap rounded-full bg-white px-3 py-1.5 text-[13px] text-ink hover:bg-line">
+                    {q}
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
       )}
     </div>
   )

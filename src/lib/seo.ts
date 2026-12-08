@@ -30,13 +30,29 @@ export function shortName(s: string, max: number) {
     if (`${out}, ${part}`.length > max) break
     out = `${out}, ${part}`
   }
-  return out.length > max ? clip(out, max) : out
+  const res = out.length > max ? clip(out, max) : out
+  // Yopilmagan qavsni kesib tashlash: "kamar (remen" → "kamar".
+  const open = res.lastIndexOf('(')
+  return open > res.lastIndexOf(')') ? res.slice(0, open).replace(/[\s,—-]+$/, '') : res
 }
 
-export function productTitle(p: Product, lang: Lang) {
+// Bir xil nomli mahsulotlarni ajratish uchun nomdagi farqli bo'lak (yoki rang).
+function distinct(p: Product, lang: Lang, all: Product[], max: number) {
+  const base = shortName(p.title[lang], max)
+  const twins = all.filter((o) => o.id !== p.id && shortName(o.title[lang], max) === base)
+  if (!twins.length) return base
+  const parts = p.title[lang].split(/,\s*/).slice(1)
+  const extra =
+    parts.find((part) => twins.every((o) => !o.title[lang].includes(part))) ||
+    p.variants.map((v) => (typeof v.label === 'string' ? v.label : v.label?.[lang])).find((l) => l && twins.every((o) => !o.variants.some((w) => (typeof w.label === 'string' ? w.label : w.label?.[lang]) === l))) ||
+    p.id
+  return `${clip(base, max - Math.min(extra.length, 22) - 2)}, ${clip(extra, 22)}`
+}
+
+// Sarlavha "| Elume" bilan birga ~65 belgidan oshmasin (Google kesmasligi uchun).
+export function productTitle(p: Product, lang: Lang, all: Product[] = []) {
   if (p.seo?.title?.[lang]) return p.seo.title[lang]
-  const base = shortName(p.title[lang], 50)
-  return lang === 'uz' ? `${base} — narxi, sotib olish` : `${base} — цена, купить`
+  return lang === 'uz' ? `${distinct(p, lang, all, 42)} — sotib olish` : `${distinct(p, lang, all, 47)} — купить`
 }
 
 export function productDescription(p: Product, lang: Lang) {

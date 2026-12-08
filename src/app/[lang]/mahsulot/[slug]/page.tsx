@@ -5,6 +5,7 @@ import { BuyBox } from '@/components/BuyBox'
 import { Gallery } from '@/components/Gallery'
 import { JsonLd } from '@/components/JsonLd'
 import { ProductGrid } from '@/components/ProductGrid'
+import { productQueries } from '@/lib/keywords'
 import { getProductByPath, getProducts, getRelated, productPath, toCard } from '@/lib/catalog'
 import { SITE_URL, t } from '@/lib/i18n'
 import { abs, alternates, faqJsonLd, productDescription, productJsonLd, productKeywords, productTitle } from '@/lib/seo'
@@ -20,12 +21,12 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   const p = getProductByPath(params.slug)
   if (!p) return {}
   const { lang } = params
-  const title = productTitle(p, lang)
+  const title = productTitle(p, lang, getProducts())
   const description = productDescription(p, lang)
   return {
     title,
     description,
-    keywords: productKeywords(p, lang),
+    keywords: [...new Set([...productKeywords(p, lang), ...productQueries(p, lang)])],
     alternates: alternates(lang, `mahsulot/${productPath(p)}`),
     openGraph: {
       title,
