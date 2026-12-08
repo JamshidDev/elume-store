@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "qayishlar-va-osma-kamarlar",
+    "name": {
+      "uz": "Qayishlar va osma kamarlar",
+      "ru": "Ремни и подтяжки"
+    },
+    "count": 12
+  },
+  {
+    "slug": "romolchalar-va-sharflar",
+    "name": {
+      "uz": "Roʻmolchalar va sharflar",
+      "ru": "Платки и шарфы"
+    },
+    "count": 6
+  },
+  {
+    "slug": "qolqoplar-va-varejkalar",
+    "name": {
+      "uz": "Qoʻlqoplar va varejkalar",
+      "ru": "Перчатки и варежки"
+    },
+    "count": 4
+  },
+  {
+    "slug": "bosh-kiyimlar",
+    "name": {
+      "uz": "Bosh kiyimlar",
+      "ru": "Головные уборы"
+    },
+    "count": 4
+  },
+  {
+    "slug": "sovga-oramlari-otkritkalar",
+    "name": {
+      "uz": "Sovgʻa oʻramlari, otkritkalar",
+      "ru": "Подарочная упаковка, открытки"
+    },
+    "count": 3
+  }
+]

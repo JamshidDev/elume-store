@@ -1,44 +1,21 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { getCategories, getProducts, productPath } from '@/lib/catalog'
+import { SITE_URL } from '@/lib/i18n'
+import { LANGS } from '@/lib/types'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://elume.store'
+  const entry = (tail: string, priority: number, lastModified = new Date()): MetadataRoute.Sitemap =>
+    LANGS.map((lang) => ({
+      url: `${SITE_URL}/${lang}${tail}`,
+      lastModified,
+      priority,
+      alternates: { languages: Object.fromEntries(LANGS.map((l) => [l, `${SITE_URL}/${l}${tail}`])) },
+    }))
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/products`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/categories`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
+    ...entry('', 1),
+    ...entry('/katalog', 0.9),
+    ...getCategories().flatMap((c) => entry(`/katalog/${c.slug}`, 0.8)),
+    ...getProducts().flatMap((p) => entry(`/mahsulot/${productPath(p)}`, 0.7, new Date(p.updatedAt))),
   ]
 }
